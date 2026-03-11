@@ -8,7 +8,15 @@ import { Footer } from "@/components/Footer";
 
 export const metadata: Metadata = {
   title: "TypeFlow | Master Your Typing Speed",
-  description: "A professional typing practice tool with 1000+ challenges and detailed analytics.",
+  description: "Type Flow is a free typing practice website to improve your typing speed, accuracy, and consistency. 1000+ challenges for all levels.",
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon.png", type: "image/png", sizes: "256x256" },
+    ],
+    shortcut: "/favicon.ico",
+    apple: "/icon.png",
+  },
 };
 
 export default function RootLayout({
@@ -20,7 +28,7 @@ export default function RootLayout({
     <html lang="en">
      <head>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6236225681421994"
-     crossorigin="anonymous"></script>
+     crossOrigin="anonymous"></script>
       </head>
       <body className="antialiased min-h-screen flex flex-col">
         <Script

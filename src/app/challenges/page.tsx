@@ -1,7 +1,8 @@
 "use client";
 
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, useCallback } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Search, Trophy, Shuffle, ArrowRight, Home } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -17,11 +18,17 @@ interface Challenge {
 }
 
 export default function ChallengesPage() {
+  const router = useRouter();
   const [challenges, setChallenges] = useState<Challenge[]>([]);
   const [search, setSearch] = useState("");
   const [difficultyFilter, setDifficultyFilter] = useState<string>("all");
   const [loading, setLoading] = useState(true);
   const [visibleCount, setVisibleCount] = useState(48);
+
+  const handleRandom = useCallback(() => {
+    const randomId = Math.floor(Math.random() * 1000) + 1;
+    router.push(`/practice?id=${randomId}`);
+  }, [router]);
 
   useEffect(() => {
     async function loadChallenges() {
@@ -69,12 +76,10 @@ export default function ChallengesPage() {
           </h1>
           <p className="text-sm sm:text-base md:text-lg text-muted-foreground">Choose from 1,000 unique typing tests to sharpen your skills.</p>
         </div>
-        <Link href="/practice" className="w-full sm:w-auto">
-          <Button size="lg" className="w-full sm:w-auto rounded-full px-6 sm:px-8 shadow-lg shadow-primary/20 h-11 sm:h-12">
-            <Shuffle className="w-4 h-4 mr-2" />
-            Random Challenge
-          </Button>
-        </Link>
+        <Button size="lg" onClick={handleRandom} className="w-full sm:w-auto rounded-full px-6 sm:px-8 shadow-lg shadow-primary/20 h-11 sm:h-12">
+          <Shuffle className="w-4 h-4 mr-2" />
+          Random Challenge
+        </Button>
       </div>
 
       <div className="flex flex-col gap-3 sm:gap-4 sticky top-[57px] sm:top-[65px] z-40 bg-background/95 backdrop-blur py-3 sm:py-4 border-y -mx-4 px-4">

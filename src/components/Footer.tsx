@@ -17,20 +17,24 @@ export function Footer() {
               <span className="font-bold text-lg tracking-tight">TypeFlow</span>
             </div>
             <div className="flex items-center gap-3">
-              <button 
-                onClick={() => window.parent.postMessage({ type: "OPEN_EXTERNAL_URL", data: { url: "https://www.instagram.com/carrot___07?igsh=bG13c3VsZzhubzQz" } }, "*")}
+              <a
+                href="https://www.instagram.com/carrot___07?igsh=bG13c3VsZzhubzQz"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="w-10 h-10 rounded-full flex items-center justify-center hover:bg-gradient-to-r hover:from-purple-500 hover:via-pink-500 hover:to-orange-500 hover:text-white transition-all duration-300 bg-muted/50"
                 aria-label="Instagram"
               >
                 <Instagram className="w-5 h-5" />
-              </button>
-              <button 
-                onClick={() => window.parent.postMessage({ type: "OPEN_EXTERNAL_URL", data: { url: "https://t.me/+UdPK_9LbuUw0YmM9" } }, "*")}
+              </a>
+              <a
+                href="https://t.me/+UdPK_9LbuUw0YmM9"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="w-10 h-10 rounded-full flex items-center justify-center hover:bg-gradient-to-r hover:from-sky-400 hover:to-blue-500 hover:text-white transition-all duration-300 bg-muted/50"
                 aria-label="Telegram"
               >
                 <Send className="w-5 h-5" />
-              </button>
+              </a>
             </div>
           </div>
           

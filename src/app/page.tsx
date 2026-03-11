@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Keyboard, Zap, Trophy, Shield, ArrowRight, Star, Clock, Activity, Check, AlertCircle, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -12,6 +13,14 @@ export default function Home() {
         
         <div className="container mx-auto text-center space-y-6 sm:space-y-8 max-w-4xl animate-in fade-in slide-in-from-bottom-8 duration-1000">
           <div className="flex flex-col items-center gap-4">
+            <Image
+              src="/logo.png"
+              alt="TypeFlow Logo"
+              width={80}
+              height={80}
+              className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-contain drop-shadow-xl"
+              priority
+            />
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold uppercase tracking-widest border border-primary/20">
               <Star className="w-3 h-3 fill-primary" />
               <span>Type Flow</span>

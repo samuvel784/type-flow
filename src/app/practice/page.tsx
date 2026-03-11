@@ -77,9 +77,11 @@ function PracticeContent() {
     <div className="container mx-auto px-4 py-6 sm:py-8 md:py-12 max-w-5xl space-y-6 sm:space-y-8 min-h-[calc(100vh-200px)] flex flex-col">
       <div className="flex flex-col gap-4">
         <div className="space-y-2">
-          <Link href="/" className="inline-flex items-center gap-2 text-xs sm:text-sm text-muted-foreground hover:text-primary transition-colors">
-            <ArrowLeft className="w-3 h-3 sm:w-4 sm:h-4" />
-            Back to Home
+          <Link href="/">
+            <Button variant="outline" size="sm" className="rounded-full h-8 sm:h-9 px-4 gap-2 text-xs sm:text-sm">
+              <ArrowLeft className="w-3 h-3 sm:w-4 sm:h-4" />
+              Back to Home
+            </Button>
           </Link>
           <h1 className="text-xl sm:text-2xl md:text-3xl font-bold tracking-tight flex items-center gap-2 sm:gap-3">
             <Keyboard className="w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 text-primary" />

@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { Keyboard, Moon, Sun, Zap, HelpCircle, Trophy, Home, Info, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useState, useEffect } from "react";
+import Image from "next/image";
 
 export function Navbar() {
   const pathname = usePathname();
@@ -40,10 +41,15 @@ export function Navbar() {
       <div className="container flex h-14 md:h-16 items-center justify-between px-4">
         <div className="flex items-center gap-2">
           <Link href="/" className="flex items-center gap-2 font-bold text-lg md:text-xl tracking-tight">
-            <div className="bg-primary text-primary-foreground p-1 rounded-md">
-              <Keyboard className="w-5 h-5 md:w-6 md:h-6" />
-            </div>
-            <span className="hidden xs:inline">TypeFlow</span>
+            <Image
+              src="/logo.png"
+              alt="TypeFlow Logo"
+              width={36}
+              height={36}
+              className="w-8 h-8 md:w-9 md:h-9 rounded-md object-contain"
+              priority
+            />
+            <span>TypeFlow</span>
           </Link>
         </div>
 
