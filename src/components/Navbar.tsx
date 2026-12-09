@@ -1,115 +1,113 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Keyboard, Moon, Sun, Zap, HelpCircle, Trophy, Home, Info, Menu, X } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { useState, useEffect } from "react";
-import Image from "next/image";
+import { useState } from "react";
+import { Menu, X } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { ThemeToggle } from "./theme-toggle";
+
+const links = [
+  { href: "/", label: "Home" },
+  { href: "/learn", label: "Learn" },
+  { href: "/challenges", label: "Library" },
+  { href: "/practice", label: "Free practice" },
+  { href: "/custom", label: "Custom" },
+  { href: "/help", label: "Help" },
+];
 
 export function Navbar() {
   const pathname = usePathname();
-  const [isDark, setIsDark] = useState(false);
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [open, setOpen] = useState(false);
 
-  useEffect(() => {
-    if (document.documentElement.classList.contains("dark")) {
-      setIsDark(true);
-    }
-  }, []);
-
-  useEffect(() => {
-    setIsMenuOpen(false);
-  }, [pathname]);
-
-  const toggleTheme = () => {
-    document.documentElement.classList.toggle("dark");
-    setIsDark(!isDark);
-  };
-
-  const navItems = [
-    { name: "Home", href: "/", icon: <Home className="w-4 h-4" /> },
-    { name: "Practice", href: "/practice", icon: <Keyboard className="w-4 h-4" /> },
-    { name: "Custom", href: "/custom", icon: <Zap className="w-4 h-4" /> },
-    { name: "Challenges", href: "/challenges", icon: <Trophy className="w-4 h-4" /> },
-    { name: "Instructions", href: "/instructions", icon: <HelpCircle className="w-4 h-4" /> },
-    { name: "About", href: "/about", icon: <Info className="w-4 h-4" /> },
-  ];
+  const isActive = (href: string) =>
+    href === "/" ? pathname === "/" : pathname.startsWith(href);
 
   return (
-    <nav className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container flex h-14 md:h-16 items-center justify-between px-4">
-        <div className="flex items-center gap-2">
-          <Link href="/" className="flex items-center gap-2 font-bold text-lg md:text-xl tracking-tight">
-            <Image
-              src="/logo.png"
-              alt="TypeFlow Logo"
-              width={36}
-              height={36}
-              className="w-8 h-8 md:w-9 md:h-9 rounded-md object-contain"
-              priority
-            />
-            <span>TypeFlow</span>
-          </Link>
-        </div>
+    <header className="sticky top-0 z-50 border-b bg-background/90 backdrop-blur">
+      <div className="shell flex h-16 items-center justify-between gap-4">
+        <Link
+          href="/"
+          className="flex items-center gap-2 rounded-md font-bold tracking-tight"
+          aria-label="TypeFlow home"
+        >
+          <Image
+            src="/logo.png"
+            alt=""
+            width={34}
+            height={34}
+            className="size-8 rounded-lg object-contain"
+            priority
+          />
+          <span className="text-lg">TypeFlow</span>
+        </Link>
 
-        <div className="hidden lg:flex items-center gap-6">
-          {navItems.map((item) => (
+        <nav aria-label="Main navigation" className="hidden items-center gap-1 lg:flex">
+          {links.map((link) => (
             <Link
-              key={item.href}
-              href={item.href}
-              className={`flex items-center gap-2 text-sm font-medium transition-colors hover:text-primary ${
-                pathname === item.href ? "text-primary" : "text-muted-foreground"
-              }`}
+              key={link.href}
+              href={link.href}
+              aria-current={isActive(link.href) ? "page" : undefined}
+              className={cn(
+                "rounded-full px-3 py-2 text-sm font-medium transition-colors hover:bg-muted hover:text-foreground",
+                isActive(link.href)
+                  ? "bg-accent text-accent-foreground"
+                  : "text-muted-foreground",
+              )}
             >
-              {item.icon}
-              {item.name}
+              {link.label}
             </Link>
           ))}
-        </div>
+        </nav>
 
         <div className="flex items-center gap-2">
-          <Button variant="ghost" size="icon" onClick={toggleTheme} aria-label="Toggle theme" className="h-9 w-9 md:h-10 md:w-10">
-            {isDark ? <Sun className="w-4 h-4 md:w-5 md:h-5" /> : <Moon className="w-4 h-4 md:w-5 md:h-5" />}
-          </Button>
-          <Link href="/practice" className="hidden sm:block">
-            <Button className="rounded-full px-4 md:px-6 h-9 md:h-10 text-sm">Start Typing</Button>
-          </Link>
-          <Button 
-            variant="ghost" 
-            size="icon" 
-            className="lg:hidden h-9 w-9" 
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-            aria-label="Toggle menu"
+          <ThemeToggle />
+          <Link
+            href="/learn"
+            className="hidden rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90 sm:inline-flex"
           >
-            {isMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </Button>
+            Start learning
+          </Link>
+          <button
+            type="button"
+            className="inline-flex size-9 items-center justify-center rounded-full border text-foreground lg:hidden"
+            onClick={() => setOpen((value) => !value)}
+            aria-expanded={open}
+            aria-controls="mobile-nav"
+            aria-label={open ? "Close navigation" : "Open navigation"}
+          >
+            {open ? <X className="size-5" /> : <Menu className="size-5" />}
+          </button>
         </div>
       </div>
 
-      {isMenuOpen && (
-        <div className="lg:hidden border-t bg-background/98 backdrop-blur">
-          <div className="container px-4 py-4 flex flex-col gap-2">
-            {navItems.map((item) => (
+      {open && (
+        <nav
+          id="mobile-nav"
+          aria-label="Mobile navigation"
+          className="border-t bg-background lg:hidden"
+        >
+          <div className="shell flex flex-col gap-1 py-3">
+            {links.map((link) => (
               <Link
-                key={item.href}
-                href={item.href}
-                className={`flex items-center gap-3 px-4 py-3 rounded-xl text-base font-medium transition-colors ${
-                  pathname === item.href 
-                    ? "bg-primary/10 text-primary" 
-                    : "text-muted-foreground hover:bg-muted hover:text-foreground"
-                }`}
+                key={link.href}
+                href={link.href}
+                onClick={() => setOpen(false)}
+                aria-current={isActive(link.href) ? "page" : undefined}
+                className={cn(
+                  "rounded-lg px-3 py-3 text-sm font-medium",
+                  isActive(link.href)
+                    ? "bg-accent text-accent-foreground"
+                    : "text-muted-foreground hover:bg-muted",
+                )}
               >
-                {item.icon}
-                {item.name}
+                {link.label}
               </Link>
             ))}
-            <Link href="/practice" className="mt-2 sm:hidden">
-              <Button className="w-full rounded-xl h-12 text-base font-semibold">Start Typing</Button>
-            </Link>
           </div>
-        </div>
+        </nav>
       )}
-    </nav>
+    </header>
   );
 }

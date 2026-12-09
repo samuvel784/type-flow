@@ -1,146 +1,107 @@
+import type { Metadata } from "next";
 import Link from "next/link";
-import { ShieldCheck, Lock, EyeOff, Trash2, Cookie, Megaphone, Activity, Home } from "lucide-react";
-import { Button } from "@/components/ui/button";
+
+export const metadata: Metadata = {
+  title: "Privacy",
+  description:
+    "TypeFlow stores practice progress and preferences in browser localStorage. This page lists exactly what is stored.",
+};
 
 export default function PrivacyPage() {
   return (
-    <div className="container mx-auto px-4 py-16 max-w-3xl space-y-12">
-      <div className="space-y-4">
-        <h1 className="text-4xl font-extrabold tracking-tight">Privacy Policy</h1>
-        <p className="text-muted-foreground">Last updated: May 2024</p>
-      </div>
+    <div className="shell prose-page py-12 sm:py-16">
+      <header>
+        <p className="text-sm font-semibold uppercase tracking-wide text-primary">
+          Privacy
+        </p>
+        <h1 className="mt-1 text-3xl font-extrabold tracking-tight sm:text-4xl">
+          Privacy notice
+        </h1>
+        <p className="mt-2 text-sm text-muted-foreground">
+          Last updated: 27 November 2026
+        </p>
+        <p className="mt-3 text-muted-foreground">
+          This notice describes the behaviour of this build of TypeFlow. It does
+          not describe a third-party deployment that has added other services.
+        </p>
+      </header>
 
-      <div className="grid grid-cols-1 gap-8">
-        <section className="space-y-4">
-          <div className="flex items-center gap-3 text-primary">
-            <ShieldCheck className="w-6 h-6" />
-            <h2 className="text-2xl font-bold">Your Privacy is Absolute</h2>
-          </div>
-          <p className="leading-relaxed text-muted-foreground">
-            TypeFlow is built on the principle of data sovereignty. We believe that your typing data, speed, and accuracy are yours and yours alone.
-          </p>
-        </section>
+      <section>
+        <h2>Data stored in your browser</h2>
+        <p>
+          TypeFlow uses two localStorage keys. They are not HTTP cookies and are
+          not sent with network requests.
+        </p>
+        <ul>
+          <li>
+            <strong>typeflow.progress.v1</strong>: a versioned record containing
+            your session results and preferences. A session result includes the
+            session id, mode, challenge slug and title, stage id, status, start
+            and end timestamps, duration, character counts, entry counts,
+            corrected and uncorrected mistake counts, WPM figures, accuracy
+            figures, and the strict/case settings used.
+          </li>
+          <li>
+            <strong>typeflow.theme.v1</strong>: one of &quot;light&quot;,
+            &quot;dark&quot;, or &quot;system&quot;.
+          </li>
+        </ul>
+        <p>
+          At most 500 session records are kept. When the limit is reached, the
+          oldest records are removed by the storage code.
+        </p>
+      </section>
 
-        <section className="space-y-4 border-l-4 border-primary/20 pl-6">
-          <h3 className="text-xl font-bold">No Server-Side Storage</h3>
-          <p className="text-muted-foreground">
-            We do not have a database that stores user profiles, typing history, or performance metrics. All calculations for Words Per Minute (WPM) and Accuracy are performed entirely within your browser using JavaScript.
-          </p>
-        </section>
+      <section>
+        <h2>What is not collected</h2>
+        <ul>
+          <li>No account, name, email address, or profile is required.</li>
+          <li>No typing text is sent to a TypeFlow server.</li>
+          <li>No analytics, advertising, or session-replay scripts are loaded.</li>
+          <li>No third-party fonts, icons, or images are requested at runtime.</li>
+          <li>No location, camera, microphone, or payment permission is requested.</li>
+        </ul>
+        <p>
+          The app is served by whatever host you use to open it. That host may
+          keep ordinary web-server logs, which are outside TypeFlow&apos;s
+          control and are not used by the app&apos;s own code.
+        </p>
+      </section>
 
-        <section className="space-y-4 border-l-4 border-primary/20 pl-6">
-          <h3 className="text-xl font-bold">No Tracking or Analytics</h3>
-          <p className="text-muted-foreground">
-            We do not use Google Analytics, Hotjar, or any other third-party tracking scripts. We don't care how many times you click or where you come from—we only care that you're becoming a better typist.
-          </p>
-        </section>
+      <section>
+        <h2>Your controls</h2>
+        <p>
+          The <Link href="/learn">learning dashboard</Link> can export all stored
+          progress as JSON, import a previous export, reset the journey while
+          keeping preferences, or delete all local data. Clearing site data in
+          your browser has the same effect as deletion.
+        </p>
+        <p>
+          Exported files contain your session history and preferences. Treat them
+          as personal records. TypeFlow does not upload them anywhere.
+        </p>
+      </section>
 
-        <section className="space-y-6 pt-8 border-t">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="p-6 rounded-2xl bg-muted/50 space-y-3">
-              <Lock className="w-5 h-5 text-primary" />
-              <h4 className="font-bold">Local Performance</h4>
-              <p className="text-sm text-muted-foreground">All session data is cleared the moment you refresh the page or close your tab.</p>
-            </div>
-            <div className="p-6 rounded-2xl bg-muted/50 space-y-3">
-              <EyeOff className="w-5 h-5 text-primary" />
-              <h4 className="font-bold">No Personal Data</h4>
-              <p className="text-sm text-muted-foreground">We never collect names, emails, or any personally identifiable information.</p>
-            </div>
-          </div>
-        </section>
+      <section>
+        <h2>Children and sensitive data</h2>
+        <p>
+          TypeFlow is a general typing-practice tool. It does not ask for
+          personal information. Do not paste sensitive text into the custom
+          practice field; the text stays in the page, but it is still visible on
+          your screen and may be captured by screen-sharing or browser
+          extensions.
+        </p>
+      </section>
 
-        <section className="space-y-4">
-          <div className="flex items-center gap-3 text-primary">
-            <Cookie className="w-6 h-6" />
-            <h2 className="text-2xl font-bold">Cookies</h2>
-          </div>
-          <p className="text-muted-foreground leading-relaxed">
-            TypeFlow uses minimal cookies solely for essential website functionality, such as remembering your theme preference (dark/light mode). These cookies do not track your browsing behavior or collect personal information.
-          </p>
-          <p className="text-muted-foreground leading-relaxed">
-            Third-party services integrated into our site (such as advertising networks) may also use cookies to serve relevant ads and measure ad performance. You can manage cookie preferences through your browser settings.
-          </p>
-        </section>
-
-        <section className="space-y-4">
-          <div className="flex items-center gap-3 text-primary">
-            <Megaphone className="w-6 h-6" />
-            <h2 className="text-2xl font-bold">Third-Party Advertisements</h2>
-          </div>
-          <p className="text-muted-foreground leading-relaxed">
-            To support the free operation of TypeFlow, we may display advertisements from third-party ad networks. These advertisers may use cookies and similar technologies to collect information about your visits to this and other websites to provide targeted advertisements.
-          </p>
-          <p className="text-muted-foreground leading-relaxed">
-            The information collected by third-party advertisers does not include personal information like your name or email address. It typically includes non-personally identifiable information such as browser type, device information, and browsing patterns.
-          </p>
-        </section>
-
-          <section className="space-y-4">
-            <div className="flex items-center gap-3 text-primary">
-              <Activity className="w-6 h-6" />
-              <h2 className="text-2xl font-bold">Google AdSense</h2>
-            </div>
-          <p className="text-muted-foreground leading-relaxed">
-            We use Google AdSense to display advertisements on TypeFlow. Google AdSense uses cookies to serve ads based on your prior visits to this website and other sites on the internet.
-          </p>
-          <div className="p-4 bg-muted/50 rounded-xl space-y-3">
-            <h4 className="font-bold">Google AdSense may collect:</h4>
-            <ul className="list-disc pl-6 space-y-2 text-sm text-muted-foreground">
-              <li>Information about your device (browser type, operating system)</li>
-              <li>IP address (anonymized in some regions)</li>
-              <li>Pages you visit on our website</li>
-              <li>Interactions with advertisements</li>
-              <li>Demographic and interest data (for personalized ads)</li>
-            </ul>
-          </div>
-          <p className="text-muted-foreground leading-relaxed">
-            You may opt out of personalized advertising by visiting <span className="text-primary font-medium">Google's Ads Settings</span>. Alternatively, you can opt out of third-party vendor cookies by visiting the <span className="text-primary font-medium">Network Advertising Initiative opt-out page</span>.
-          </p>
-        </section>
-
-        <section className="space-y-4">
-          <h2 className="text-2xl font-bold">Third-Party Services</h2>
-          <p className="text-muted-foreground">
-            Apart from advertising services mentioned above, TypeFlow does not communicate with any other external APIs or services after the initial page load, except for loading fonts or icons from standard CDNs if necessary.
-          </p>
-        </section>
-
-        <section className="space-y-4">
-          <h2 className="text-2xl font-bold">User Control Over Cookies</h2>
-          <p className="text-muted-foreground leading-relaxed">
-            Users can manage or disable cookies through their individual web browser settings. Each browser provides different methods for blocking or deleting cookies.
-          </p>
-          <p className="text-muted-foreground leading-relaxed">
-            Google AdSense uses cookies to display advertisements. Users may opt out of personalized advertising by visiting <span className="text-primary font-medium">Google Ads Settings</span>.
-          </p>
-          <p className="text-muted-foreground leading-relaxed">
-            If cookies are disabled, some features of this website may not function properly.
-          </p>
-        </section>
-
-        <section className="space-y-4">
-          <h2 className="text-2xl font-bold">Your Choices</h2>
-          <p className="text-muted-foreground leading-relaxed">
-            You have control over your privacy. You can:
-          </p>
-          <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-            <li>Disable cookies through your browser settings</li>
-            <li>Use browser extensions to block ads</li>
-            <li>Opt out of personalized advertising through Google's settings</li>
-            <li>Use private/incognito browsing mode</li>
-          </ul>
-        </section>
-      </div>
-
-      <div className="pt-8 border-t">
-        <Link href="/">
-          <Button className="h-12 px-6 rounded-full gap-2 font-semibold">
-            <Home className="w-5 h-5" />
-            Back to Home
-          </Button>
-        </Link>
-      </div>
+      <section>
+        <h2>Contact</h2>
+        <p>
+          This build does not publish a contact form. Contact options are listed
+          on the <Link href="/contact">contact page</Link>. TypeFlow does not
+          receive anything you send there; messages go to the linked portfolio
+          site or to your email provider.
+        </p>
+      </section>
     </div>
   );
 }

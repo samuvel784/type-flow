@@ -1,66 +1,68 @@
-"use client";
-
 import Link from "next/link";
-import { Keyboard, Instagram, Send, Cookie } from "lucide-react";
-import { Button } from "@/components/ui/button";
+
+const groups = [
+  {
+    title: "Practice",
+    links: [
+      { href: "/learn", label: "Curriculum" },
+      { href: "/challenges", label: "Library" },
+      { href: "/practice", label: "Free practice" },
+      { href: "/custom", label: "Custom text" },
+    ],
+  },
+  {
+    title: "Information",
+    links: [
+      { href: "/about", label: "About" },
+      { href: "/instructions", label: "Instructions" },
+      { href: "/help", label: "Help" },
+      { href: "/contact", label: "Contact" },
+    ],
+  },
+  {
+    title: "Privacy",
+    links: [
+      { href: "/privacy", label: "Privacy" },
+      { href: "/cookies", label: "Cookies" },
+      { href: "/terms", label: "Terms" },
+      { href: "/donate", label: "Donate" },
+    ],
+  },
+];
 
 export function Footer() {
   return (
-    <footer className="w-full border-t bg-background py-8 md:py-12">
-      <div className="container px-4">
-        <div className="flex flex-col items-center gap-8">
-          <div className="flex flex-col items-center gap-4">
-            <div className="flex items-center gap-2">
-              <div className="bg-primary text-primary-foreground p-1 rounded-md">
-                <Keyboard className="w-5 h-5" />
-              </div>
-              <span className="font-bold text-lg tracking-tight">TypeFlow</span>
-            </div>
-            <div className="flex items-center gap-3">
-              <a
-                href="https://www.instagram.com/carrot___07?igsh=bG13c3VsZzhubzQz"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-10 h-10 rounded-full flex items-center justify-center hover:bg-gradient-to-r hover:from-purple-500 hover:via-pink-500 hover:to-orange-500 hover:text-white transition-all duration-300 bg-muted/50"
-                aria-label="Instagram"
-              >
-                <Instagram className="w-5 h-5" />
-              </a>
-              <a
-                href="https://t.me/+UdPK_9LbuUw0YmM9"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-10 h-10 rounded-full flex items-center justify-center hover:bg-gradient-to-r hover:from-sky-400 hover:to-blue-500 hover:text-white transition-all duration-300 bg-muted/50"
-                aria-label="Telegram"
-              >
-                <Send className="w-5 h-5" />
-              </a>
-            </div>
-          </div>
-          
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:flex md:flex-wrap justify-center gap-x-6 gap-y-3 text-sm text-muted-foreground text-center">
-            <Link href="/practice" className="hover:text-primary transition-colors py-1">Practice</Link>
-            <Link href="/custom" className="hover:text-primary transition-colors py-1">Custom</Link>
-            <Link href="/challenges" className="hover:text-primary transition-colors py-1">Challenges</Link>
-            <Link href="/instructions" className="hover:text-primary transition-colors py-1">How it Works</Link>
-            <Link href="/about" className="hover:text-primary transition-colors py-1">About</Link>
-            <Link href="/privacy" className="hover:text-primary transition-colors py-1">Privacy</Link>
-            <Link href="/terms" className="hover:text-primary transition-colors py-1">Terms & Conditions</Link>
-            <Link href="/contact" className="hover:text-primary transition-colors py-1">Contact</Link>
-            <Link href="/donate" className="hover:text-primary transition-colors py-1">Donate</Link>
-          </div>
-
-          <Link href="/cookies">
-            <Button variant="outline" className="h-10 px-5 rounded-full gap-2 font-medium">
-              <Cookie className="w-4 h-4" />
-              Cookies
-            </Button>
+    <footer className="border-t bg-card/60">
+      <div className="shell grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_repeat(3,1fr)]">
+        <div className="space-y-3">
+          <Link href="/" className="text-lg font-bold tracking-tight">
+            TypeFlow
           </Link>
-            
-          <div className="text-xs sm:text-sm text-muted-foreground text-center">
-            © 2026 Samuvel. All rights reserved.
-          </div>
+          <p className="max-w-xs text-sm leading-relaxed text-muted-foreground">
+            Structured typing practice with a 15-stage curriculum. Progress is
+            stored in your browser, not on a server.
+          </p>
+          <p className="text-xs text-muted-foreground">
+            © {new Date().getFullYear()} TypeFlow. All rights reserved.
+          </p>
         </div>
+        {groups.map((group) => (
+          <div key={group.title}>
+            <h2 className="text-sm font-semibold">{group.title}</h2>
+            <ul className="mt-3 space-y-2">
+              {group.links.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
     </footer>
   );

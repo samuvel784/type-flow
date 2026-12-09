@@ -1,66 +1,95 @@
-import Link from "next/link";
-import { Home } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Terms of use",
+  description:
+    "Terms for using this TypeFlow build. Practice metrics are not certifications.",
+};
 
 export default function TermsPage() {
   return (
-    <div className="container mx-auto px-4 py-16 max-w-3xl space-y-12">
-        <div className="space-y-4">
-          <h1 className="text-4xl font-extrabold tracking-tight">Terms & Conditions</h1>
-          <p className="text-muted-foreground">Effective Date: May 2024</p>
-        </div>
+    <div className="shell prose-page py-12 sm:py-16">
+      <header>
+        <p className="text-sm font-semibold uppercase tracking-wide text-primary">
+          Terms
+        </p>
+        <h1 className="mt-1 text-3xl font-extrabold tracking-tight sm:text-4xl">
+          Terms of use
+        </h1>
+        <p className="mt-2 text-sm text-muted-foreground">
+          Effective: 27 November 2026
+        </p>
+      </header>
 
-      <div className="prose prose-slate dark:prose-invert max-w-none space-y-8">
-        <section className="space-y-4">
-          <h2 className="text-2xl font-bold">1. Agreement to Terms</h2>
-          <p className="text-muted-foreground leading-relaxed">
-            By accessing or using TypeFlow, you agree to be bound by these Terms of Use. If you do not agree to these terms, please do not use the application.
-          </p>
-        </section>
+      <section>
+        <h2>1. What this service is</h2>
+        <p>
+          TypeFlow is a typing-practice interface. It measures entry events and
+          produces results using the formulas described in the{" "}
+          <a href="/help">help documentation</a>. Results are practice
+          measurements, not professional assessments.
+        </p>
+      </section>
 
-        <section className="space-y-4">
-          <h2 className="text-2xl font-bold">2. Use of the Service</h2>
-          <p className="text-muted-foreground leading-relaxed">
-            TypeFlow is provided for personal, non-commercial typing practice. You agree not to:
-          </p>
-          <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-            <li>Use the service for any illegal purpose.</li>
-            <li>Attempt to disrupt or interfere with the security or performance of the application.</li>
-            <li>Use automated scripts to interact with the typing engine.</li>
-            <li>Claim any official certification or professional status based solely on your use of this tool.</li>
-          </ul>
-        </section>
+      <section>
+        <h2>2. No certification</h2>
+        <p>
+          Completing a stage, reaching a WPM figure, or earning a “Mastery” label
+          in this app does not create a certificate, credential, licence, or
+          guarantee of employment. The labels describe progress under this
+          app&apos;s own thresholds.
+        </p>
+      </section>
 
-        <section className="space-y-4">
-          <h2 className="text-2xl font-bold">3. Intellectual Property</h2>
-          <p className="text-muted-foreground leading-relaxed">
-            All content, including text challenges, interface design, and code, is the property of TypeFlow or its content providers and is protected by copyright and other intellectual property laws.
-          </p>
-        </section>
+      <section>
+        <h2>3. Acceptable use</h2>
+        <ul>
+          <li>Do not use the app to break the law or to interfere with another person&apos;s use.</li>
+          <li>Do not attempt to disrupt the host, inject code, or bypass security headers.</li>
+          <li>Do not represent yourself as certified by TypeFlow.</li>
+        </ul>
+      </section>
 
-        <section className="space-y-4">
-          <h2 className="text-2xl font-bold">4. No Warranty</h2>
-          <p className="text-muted-foreground leading-relaxed italic">
-            TypeFlow is provided "as is" and "as available" without any warranties of any kind, either express or implied. We do not guarantee that the service will be uninterrupted or error-free.
-          </p>
-        </section>
+      <section>
+        <h2>4. Content</h2>
+        <p>
+          The exercise passages and interface code are part of this project.
+          They are marked Proprietary in the content metadata. Do not republish
+          the exercise set as your own work without permission from the operator
+          of the copy you received.
+        </p>
+      </section>
 
-        <section className="space-y-4">
-          <h2 className="text-2xl font-bold">5. Limitation of Liability</h2>
-          <p className="text-muted-foreground leading-relaxed">
-            In no event shall TypeFlow be liable for any direct, indirect, incidental, or consequential damages arising out of your use or inability to use the service.
-          </p>
-        </section>
-      </div>
+      <section>
+        <h2>5. Local data and backups</h2>
+        <p>
+          Progress is stored in your browser. The operator cannot recover it if
+          you clear site data, use a different browser, or lose the device. Use
+          the export control on the dashboard if you want a backup. You are
+          responsible for the contents of files you export.
+        </p>
+      </section>
 
-      <div className="pt-8 border-t">
-        <Link href="/">
-          <Button className="h-12 px-6 rounded-full gap-2 font-semibold">
-            <Home className="w-5 h-5" />
-            Back to Home
-          </Button>
-        </Link>
-      </div>
+      <section>
+        <h2>6. Availability and warranty</h2>
+        <p>
+          This build is provided “as is” and “as available”. There is no promise
+          of uninterrupted availability, data retention, fitness for a particular
+          purpose, or error-free operation. To the extent permitted by law, the
+          operator is not liable for indirect or consequential loss arising from
+          use of the app.
+        </p>
+      </section>
+
+      <section>
+        <h2>7. Changes</h2>
+        <p>
+          These terms may be updated with the app. The date at the top of this
+          page is the effective date of this version. If a deployment adds
+          accounts, payments, analytics, or advertising, those features need
+          their own accurate disclosures.
+        </p>
+      </section>
     </div>
   );
 }
